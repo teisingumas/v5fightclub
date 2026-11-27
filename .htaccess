@@ -1,5 +1,10 @@
 # V5 Fight Club – static site
 Options -Indexes
+
+# temporary address: block search engines (remove on the final domain)
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
 AddDefaultCharset UTF-8
 DirectoryIndex index.html
 

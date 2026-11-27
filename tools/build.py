@@ -309,6 +309,8 @@ def render(v, lang):
 
 SITE = 'https://v5.21pixels.lt'
 PROD_VARIANT = 'v1'
+# Temporary address: keep it out of search engines. Set to False on the final domain.
+NOINDEX = True
 
 
 def prod(html, vid, lang):
@@ -321,6 +323,8 @@ def prod(html, vid, lang):
         h = h.replace(f'<link rel="alternate" hreflang="{code}" href="{path}">', f'<link rel="alternate" hreflang="{code}" href="{SITE}{path}">')
     canon = SITE + ('/' if lang == 'lt' else '/en/')
     h = h.replace('<meta name="description"', f'<link rel="canonical" href="{canon}">\n<meta property="og:url" content="{canon}">\n<meta name="description"', 1)
+    if NOINDEX:
+        h = h.replace('<meta name="description"', '<meta name="robots" content="noindex, nofollow">\n<meta name="description"', 1)
     return h
 
 
@@ -334,7 +338,7 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(ROOT, 'en'), exist_ok=True)
     open(os.path.join(ROOT, 'index.html'), 'w').write(prod(render(v, 'lt'), v['id'], 'lt'))
     open(os.path.join(ROOT, 'en', 'index.html'), 'w').write(prod(render(v, 'en'), v['id'], 'en'))
-    open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /variants/\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n')
+    open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n' if NOINDEX else f'User-agent: *\nAllow: /\nDisallow: /variants/\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n')
     alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}{u}"/>' for c, u in (('lt', '/'), ('en', '/en/')))
     urls = ''.join(f'<url><loc>{SITE}{u}</loc>{alt}<changefreq>weekly</changefreq></url>' for u in ('/', '/en/'))
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + urls + '</urlset>\n')

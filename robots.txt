@@ -1,6 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /variants/
-Disallow: /tools/
-
-Sitemap: https://v5.21pixels.lt/sitemap.xml
+Disallow: /
