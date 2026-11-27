@@ -106,7 +106,7 @@ def coaches(t, lang):
                  f'<li><a href="{soc[2]}" rel="noopener" target="_blank">{soc[0]} · {e(soc[1])}</a></li></ul>'
                  f'<h4>{t["pop_groups"]}</h4><ul class="pgroups">{glist}</ul>'
                  f'<div class="pop-banner"><div><strong>{t["pop_private"](L["su"])}</strong><span>{t["pop_private_txt"]}</span></div>'
-                 f'<a class="btn btn-dark sm" href="#{ids["reg"]}" data-private="{cid}">{t["pop_private_cta"]}</a></div>'
+                 f'<button type="button" class="btn btn-dark sm" popovertarget="priv-pop" data-private="{cid}">{t["pop_private_cta"]}</button></div>'
                  f'</div></div></div>')
     return f'<ul class="coaches">{cards}</ul>{pops}'
 
@@ -137,6 +137,21 @@ def form(t, lang):
 <p class="f-note">{t["f_note"]}</p><p class="f-demo" role="status" hidden>{t["f_demo"]}</p></form>'''
 
 
+def priv_pop(t, lang):
+    copts = ''.join(f'<option value="{cid}">{COACHES[cid]["name"]}</option>' for cid in COACH_ORDER)
+    return f'''<div id="priv-pop" popover class="pop pop-form"><button type="button" class="pop-x" popovertarget="priv-pop" popovertargetaction="hide" aria-label="{t["close"]}">×</button>
+<form class="reg priv-form" action="/privati-treniruote" method="post"><h3>{t["pp_h"]}</h3><p class="pp-lead">{t["pp_lead"]}</p>
+<label class="f" for="p-coach"><span>{t["f_coach"]} *</span><select id="p-coach" name="coach" required><option value="">{t["f_coach_ph"]}</option>{copts}</select></label>
+<div class="f-row"><label class="f" for="p-name"><span>{t["f_name"]} *</span><input id="p-name" name="name" required autocomplete="name"></label>
+<label class="f" for="p-phone"><span>{t["f_phone"]} *</span><input id="p-phone" name="phone" type="tel" required autocomplete="tel"></label></div>
+<label class="f" for="p-email"><span>{t["f_email"]} *</span><input id="p-email" name="email" type="email" required autocomplete="email"></label>
+<label class="f" for="p-time"><span>{t["pp_time"]}</span><input id="p-time" name="time"></label>
+<label class="f" for="p-msg"><span>{t["f_msg"]}</span><textarea id="p-msg" name="message" rows="3"></textarea></label>
+<label class="consent" for="p-consent"><input type="checkbox" id="p-consent" name="consent" required><span>{t["f_consent"]}</span></label>
+<button class="btn btn-acc" type="submit">{t["pp_submit"]}</button>
+<p class="f-note">{t["private_note"]}</p><p class="f-demo" role="status" hidden>{t["f_demo"]}</p></form></div>'''
+
+
 def map_art(t):
     return f'''<div class="map" role="img" aria-label="{t['address']}"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect width="600" height="420" class="m-bg"/>
@@ -151,14 +166,15 @@ def map_art(t):
 
 SCRIPT = '''<script>{
 const pops=document.querySelectorAll('[popover]');
-document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(!a)return;
- pops.forEach(p=>{try{if(p.matches(':popover-open'))p.hidePopover()}catch(_){}}) ;
+document.addEventListener('click',ev=>{
+ const pb=ev.target.closest('[popovertarget="priv-pop"][data-private]');
+ if(pb){const s=document.getElementById('p-coach');if(s)s.value=pb.dataset.private;return}
+ const a=ev.target.closest('a[href^="#"]');if(!a)return;
+ pops.forEach(p=>{try{if(p.matches(':popover-open'))p.hidePopover()}catch(_){}});
  const f=document.getElementById('reg-form');if(!f)return;
  if(a.dataset.group){f.querySelector('#f-type-group').checked=true;f.querySelector('#f-group').value=a.dataset.group}
- if(a.dataset.private){f.querySelector('#f-type-private').checked=true;f.querySelector('#f-coach').value=a.dataset.private}
 });
-const f=document.getElementById('reg-form');
-if(f)f.addEventListener('submit',ev=>{ev.preventDefault();const d=f.querySelector('.f-demo');if(d)d.hidden=false});
+document.querySelectorAll('form.reg').forEach(f=>f.addEventListener('submit',ev=>{ev.preventDefault();const d=f.querySelector('.f-demo');if(d)d.hidden=false}));
 }</script>'''
 
 
@@ -189,8 +205,8 @@ def render(v, lang):
     pillars = ''.join(f'<li><span class="num">0{i+1}</span><h3>{h}</h3><p>{p}</p></li>' for i, (h, p) in enumerate(t['pillars']))
     steps = ''.join(f'<li><span class="num">0{i+1}</span><h3>{h}</h3><p>{p}</p></li>' for i, (h, p) in enumerate(t['steps']))
     prices = ''.join(
-        f'<li class="price p{i+1}"><h3>{n}</h3><p class="amt"><strong>{a}</strong>{f"<span>{u}</span>" if u else ""}</p><p>{d}</p>'
-        f'<a class="btn {"btn-acc" if i==0 else "btn-line"}" href="#{ids["reg"]}"{" data-private=\"\"" if i==2 else ""}>{t["price_cta"][i]}</a></li>'
+        f'<li class="price p{i+1}"><h3>{n}</h3><p class="amt"><strong>{a}</strong>{f"<span>{u}</span>" if u else ""}</p><p>{d}</p>' +
+        (f'<a class="btn {"btn-acc" if i==0 else "btn-line"}" href="#{ids["reg"]}">{t["price_cta"][i]}</a></li>' if i < 2 else f'<button type="button" class="btn btn-line" popovertarget="priv-pop" data-private="">{t["price_cta"][i]}</button></li>')
         for i, (n, a, u, d) in enumerate(t['prices']))
     faq = ''.join(f'<details><summary><span>{q}</span><i aria-hidden="true"></i></summary><p>{a}</p></details>' for q, a in t['faq'])
     sale = [(f'img/sale-{i}.webp', t['sale_alt'][i-1]) for i in range(1, 5)]
@@ -257,9 +273,9 @@ def render(v, lang):
 {sec_head(t['gallery_lbl'], t['gallery_h'])}
 {gallery(t)}</div></section>
 <section class="sec private{SC("private")}" id="{ids['private']}">{H('deco_private')}<div class="wrap private-in">
-<div class="private-text"><p class="lbl">{t['private_lbl']}</p><h2>{t['private_h']}</h2></div>
-<div class="private-side"><ul class="ticks">{''.join(f'<li>{x}</li>' for x in t['private_li'])}</ul>
-<a class="btn btn-dark" href="#{ids['reg']}" data-private="">{t['private_cta']}</a>
+<div class="private-text"><p class="lbl">{t['private_lbl']}</p><h2>{t['private_h']}</h2><p class="private-sub">{t['private_sub']}</p></div>
+<div class="private-side"><ol class="ticks nums">{''.join(f'<li>{x}</li>' for x in t['private_li'])}</ol>
+<button type="button" class="btn btn-dark" popovertarget="priv-pop" data-private="">{t['private_cta']}</button>
 <p class="private-note">{t['private_note']}</p></div></div></section>
 <section class="sec prices{SC("prices")}" id="{ids['prices']}">{H('deco_prices')}<div class="wrap">
 {sec_head(t['prices_lbl'], t['prices_h'])}
@@ -272,9 +288,9 @@ def render(v, lang):
 {sec_head(t['faq_lbl'], t['faq_h'])}
 <div class="faq-list">{faq}</div></div></section>
 <section class="sec contact{SC("contact")}" id="{ids['contact']}">{H('deco_contact')}<div class="wrap contact-in">
-<div class="contact-text"><p class="lbl">{t['contact_lbl']}</p><h2>{t['contact_h']}</h2>
+<div class="contact-text"><div><h2>{t['contact_lbl']}</h2>
 <address><a href="{maps}" rel="noopener" target="_blank">{t['address']}</a></address>
-<a class="btn btn-acc" href="{maps}" rel="noopener" target="_blank">{t['directions']}</a>
+<a class="btn btn-acc" href="{maps}" rel="noopener" target="_blank">{t['directions']}</a></div>
 <p class="call">{t['call']}<br><a href="tel:+37064625975">+370 646 25975</a> · {t['call_who']}</p></div>
 {map_art(t)}</div></section>
 </main>
@@ -285,9 +301,27 @@ def render(v, lang):
 <div><h2>{t['footer_coaches']}</h2><ul class="foot-phones">{phones}</ul></div>
 <div><h2>Social</h2><ul>{socials}</ul></div>
 </div><div class="wrap foot-bottom"><p>© 2026 V5 Fight Club. {t['rights']}</p><a href="{other}" hreflang="{t['other']}">{'English version' if lang=='lt' else 'Lietuviška versija'}</a></div></footer>
+{priv_pop(t, lang)}
 {SCRIPT}
 </body>
 </html>'''
+
+
+SITE = 'https://v5.21pixels.lt'
+PROD_VARIANT = 'v1'
+
+
+def prod(html, vid, lang):
+    """Turn a variant page into the live page: / (LT) and /en/ (EN), root-relative assets, absolute SEO URLs."""
+    h = html.replace(f'href="{vid}.html"', 'href="/"').replace(f'href="{vid}-en.html"', 'href="/en/"')
+    for a in ('src="img/', 'href="img/', 'url(img/'):
+        h = h.replace(a, a.replace('img/', '/img/'))
+    h = h.replace('content="img/', f'content="{SITE}/img/').replace('"image": "img/', f'"image": "{SITE}/img/')
+    for code, path in (('lt', '/'), ('en', '/en/'), ('x-default', '/')):
+        h = h.replace(f'<link rel="alternate" hreflang="{code}" href="{path}">', f'<link rel="alternate" hreflang="{code}" href="{SITE}{path}">')
+    canon = SITE + ('/' if lang == 'lt' else '/en/')
+    h = h.replace('<meta name="description"', f'<link rel="canonical" href="{canon}">\n<meta property="og:url" content="{canon}">\n<meta name="description"', 1)
+    return h
 
 
 if __name__ == '__main__':
@@ -296,4 +330,12 @@ if __name__ == '__main__':
         for lang in ('lt', 'en'):
             with open(os.path.join(OUT, page_name(v['id'], lang)), 'w') as f:
                 f.write(render(v, lang))
-    print('ok', BUILD)
+    v = next(v for v in VARIANTS if v['id'] == PROD_VARIANT)
+    os.makedirs(os.path.join(ROOT, 'en'), exist_ok=True)
+    open(os.path.join(ROOT, 'index.html'), 'w').write(prod(render(v, 'lt'), v['id'], 'lt'))
+    open(os.path.join(ROOT, 'en', 'index.html'), 'w').write(prod(render(v, 'en'), v['id'], 'en'))
+    open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /variants/\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n')
+    alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}{u}"/>' for c, u in (('lt', '/'), ('en', '/en/')))
+    urls = ''.join(f'<url><loc>{SITE}{u}</loc>{alt}<changefreq>weekly</changefreq></url>' for u in ('/', '/en/'))
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + urls + '</urlset>\n')
+    print('ok', BUILD, '+ live:', PROD_VARIANT)

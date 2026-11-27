@@ -1,0 +1,29 @@
+# V5 Fight Club – static site
+Options -Indexes
+AddDefaultCharset UTF-8
+DirectoryIndex index.html
+
+# keep build sources private
+RedirectMatch 404 ^/tools(/|$)
+RedirectMatch 404 ^/\.git
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# force https
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# /en -> /en/
+RewriteRule ^en$ /en/ [L,R=301]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain
+</IfModule>

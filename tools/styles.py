@@ -27,8 +27,10 @@ figure{margin:0}
 .btn.sm{min-height:44px;padding:0 18px;font-size:13px}
 .btn-acc{background:var(--acc);color:var(--acc-ink)}
 .btn-acc:hover{background:var(--acc2);border-color:var(--acc2)}
-.btn-ghost{background:rgba(0,0,0,.25);color:#fff}
-.btn-ghost:hover{background:var(--acc);color:#111}
+.btn-ghost{--cl:14px;color:#fff;border-color:transparent;background-origin:border-box;background-repeat:no-repeat;background-image:linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc));background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;background-size:var(--cl) 2px,2px var(--cl),var(--cl) 2px,2px var(--cl),var(--cl) 2px,2px var(--cl),var(--cl) 2px,2px var(--cl);transition:background-size .25s,color .2s}
+.btn-ghost:hover{--cl:24px;color:var(--acc)}
+.hero .btn-acc:hover{transform:scale(.95)}
+.hero .btn-acc:active{transform:scale(.93)}
 .btn-line{background:transparent;color:inherit;border-color:currentColor}
 .btn-line:hover{background:var(--acc);border-color:var(--acc);color:#111}
 .btn-dark{background:#111;border-color:#111;color:#fff}
@@ -118,7 +120,7 @@ figure{margin:0}
 .day li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:14px 16px}
 .day li+li{border-top:1px solid var(--line)}
 .day time{font:700 22px/1.1 var(--fd);color:var(--acc)}
-.sched-note{color:var(--mute);font-size:14px;max-width:110ch;margin:28px 0 0}
+.sched-note{color:var(--mute);font-size:14px;margin:28px 0 0}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(48px,6vw,80px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line)}
 @media(max-width:760px){.steps{grid-template-columns:1fr}}
 /* coaches */
@@ -161,6 +163,12 @@ figure{margin:0}
 .pop-banner strong{font:800 24px/1 var(--fd);text-transform:uppercase}
 .pop-banner span{font-size:14px}
 @media(max-width:760px){.pop-grid{grid-template-columns:1fr}.pop-img{aspect-ratio:16/10}.pgroups li{flex-wrap:wrap}}
+/* private popup form */
+.pop-form{width:min(620px,calc(100% - 24px))}
+.pop-form .reg{border:0;background:transparent}
+.pop-form h3{font-size:clamp(36px,4vw,52px);text-transform:uppercase}
+.pp-lead{color:var(--mute);margin:0}
+.pop-form .pop-x{background:transparent;color:inherit}
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,250px);gap:clamp(8px,1vw,14px)}
 .gal li{overflow:hidden;border-radius:var(--r)}
@@ -171,7 +179,11 @@ figure{margin:0}
 @media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:42vw}.g7{grid-column:span 2}}
 /* private */
 .private-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:end}
-.private h2{font-size:clamp(30px,3.6vw,52px);line-height:1.02;text-transform:uppercase}
+.private h2{font-size:clamp(40px,4.8vw,72px);line-height:.95;text-transform:uppercase}
+.private-sub{font-size:clamp(17px,1.4vw,20px);line-height:1.5;margin:18px 0 0;max-width:46ch}
+.ticks.nums{counter-reset:t}
+.ticks.nums li{counter-increment:t;padding-left:48px}
+.ticks.nums li::before{content:counter(t,decimal-leading-zero);border:0;transform:none;width:auto;height:auto;top:-.05em;font:800 24px/1 var(--fd)}
 .ticks{display:grid;gap:12px;margin-bottom:28px}
 .ticks li{position:relative;padding-left:34px;font-weight:600;font-size:17px}
 .ticks li::before{content:"";position:absolute;left:0;top:.32em;width:18px;height:10px;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg)}
@@ -208,7 +220,7 @@ figure{margin:0}
 .f span{font-weight:600;font-size:14px}
 .f input,.f select,.f textarea{width:100%;font:16px/1.4 var(--fb);color:var(--ink);background:var(--field,transparent);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;min-height:50px}
 .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
-.f select option{color:#111}
+.f select option{background:var(--card,#fff);color:var(--ink)}
 .reg:has(#f-type-group:checked) .p-only{display:none}
 .reg:has(#f-type-private:checked) .g-only{display:none}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}
@@ -233,12 +245,13 @@ figure{margin:0}
 @media(max-width:900px){.faq-in{grid-template-columns:1fr}}
 /* contact */
 .contact-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:stretch}
-.contact h2{font-size:clamp(56px,8vw,120px);text-transform:uppercase;line-height:.88;margin-bottom:22px}
+.contact-text{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.contact h2{font-size:clamp(48px,6vw,88px);text-transform:uppercase;line-height:.88;margin:-.06em 0 22px}
 .contact address{font-style:normal;font-size:22px;font-weight:600;margin-bottom:24px}
 .contact address a{text-decoration:none}
-.call{margin:28px 0 0;color:var(--mute)}
+.call{margin:0;color:var(--mute)}
 .call a{font:800 32px/1.3 var(--fd);color:var(--ink);text-decoration:none}
-.map{position:relative;min-height:380px;border-radius:var(--r);overflow:hidden}
+.map{position:relative;min-height:420px;border-radius:var(--r);overflow:hidden}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .m-bg{fill:var(--mbg,#1a1a1a)}.m-green{fill:var(--mgreen,#1f2a1d)}.m-water{fill:var(--mwater,#1c2328)}
 .m-road path{stroke:var(--mroad,#2f2f2f);stroke-width:16;fill:none}
@@ -272,15 +285,16 @@ GF = 'https://fonts.googleapis.com/css2?'
 V1 = r'''
 /* VOICE occasion, gritty  IDEA a concrete fight-gym wall
    COLOUR charcoal ground, bone ink, gym mustard  TYPE Barlow Condensed + Barlow */
-.v1{--bg:#121212;--ink:#F1EFE9;--mute:#A3A098;--line:#2B2B2A;--card:#1A1A19;--field:#121212;--fd:'Barlow Condensed',sans-serif;--fb:'Barlow',sans-serif;--popbg:#171716;--dayh:#D6A21E;--dayhi:#111}
+.v1{color-scheme:dark;--bg:#121212;--ink:#F1EFE9;--mute:#A3A098;--line:#2B2B2A;--card:#1A1A19;--field:#121212;--fd:'Barlow Condensed',sans-serif;--fb:'Barlow',sans-serif;--popbg:#171716;--dayh:#D6A21E;--dayhi:#111}
 .v1::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .v1 .hero h1{text-shadow:0 6px 40px rgba(0,0,0,.5)}
 .v1 .sec-head h2{color:var(--ink)}
 .v1 .lbl{color:var(--acc)}
 .v1 .s-about{right:-3vw;top:40%;width:min(58vw,820px)}
-.v1 .s-coaches{right:-2vw;top:30px;width:min(40vw,560px)}
-.v1 .s-prices{left:-5vw;top:-120px;width:min(32vw,440px)}
-.v1 .s-faq{left:-6vw;top:46%;width:min(34vw,470px)}
+.v1 .s-coaches{left:-4vw;top:-150px;width:min(32vw,440px)}
+.v1 .s-prices{right:-3vw;top:-90px;width:min(36vw,500px)}
+.v1 .private{z-index:1}
+.v1 .s-faq{left:-8vw;top:40%;width:min(48vw,680px)}
 .chain-img{position:absolute;pointer-events:none;z-index:-1;height:auto}
 .v1 .c-sched{left:calc(50% - 150px);top:-110px;width:min(21vw,280px);transform:rotate(-10deg)}
 .v1 .c-gallery{right:max(3vw,12px);top:-60px;width:min(28vw,380px)}
@@ -310,8 +324,6 @@ V1 = r'''
 .v1 .p1 .btn-acc{background:#111;border-color:#111;color:#fff}
 .v1 .register{background:#181817}
 .v1 .reg{border:1px solid var(--line)}
-.v1 .contact h2{color:transparent;-webkit-text-stroke:2px var(--ink)}
-.v1 .contact h2::first-line{color:var(--ink)}
 .v1 .map{--mbg:#1b1b1a;--mroad:#2e2e2c;--mgreen:#1e261b;--mwater:#1a2126;border:1px solid var(--line)}
 '''
 # ---------------------------------------------------------------- V2 Fight poster
@@ -778,9 +790,7 @@ LIGHT = {'v6', 'v7', 'v8', 'v9', 'v10'}
 from streaks import chain
 VARIANTS[0]['hooks'].update(
     deco_about=S('s-about', 61, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
-    deco_sched='<img class="chain-img c-sched" src="img/chain-broken-steel.svg" alt="" width="888" height="816" loading="lazy">',
-    deco_coaches=S('s-coaches', 62, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
-    deco_gallery='<img class="chain-img c-gallery" src="img/chain-broken-gold.svg" alt="" width="888" height="816" loading="lazy">',
-    deco_prices=S('s-prices left', 63, main='#D6A21E', dark='#E8B636', grey='#B3850F', flip=True),
+    deco_coaches=S('s-coaches left', 62, flip=True, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
+    deco_prices=S('s-prices', 63, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
     deco_faq=S('s-faq left', 65, main='#D6A21E', dark='#E8B636', grey='#B3850F', flip=True),
     deco_contact=S('s-contact', 64, main='#D6A21E', dark='#E8B636', grey='#B3850F'))
