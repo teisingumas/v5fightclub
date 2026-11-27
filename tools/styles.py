@@ -257,7 +257,7 @@ figure{margin:0}
 .amt span{font-weight:600;color:var(--mute)}
 .price p:not(.amt){color:var(--mute);font-size:15.5px}
 .price .btn{margin-top:auto}
-.prices-note{margin:28px 0 0;color:var(--mute);font-size:15px;max-width:80ch}
+.prices-note{margin:28px 0 0;color:var(--mute);font-size:15px}
 @media(max-width:900px){.price-list{grid-template-columns:1fr}}
 /* registration */
 .reg-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
@@ -279,7 +279,7 @@ figure{margin:0}
 .f input,.f select,.f textarea{width:100%;font:16px/1.4 var(--fb);color:var(--ink);background:var(--field,transparent);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;min-height:50px}
 .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
 .f select option{background:var(--card,#fff);color:var(--ink)}
-.reg:has(#f-type-group:checked) .p-only{display:none}
+.reg:not(:has(#f-type-private:checked)) .p-only{display:none}
 .reg:has(#f-type-private:checked) .g-only{display:none}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}
 .consent input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--acc);flex:none}
