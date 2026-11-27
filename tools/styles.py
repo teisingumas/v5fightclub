@@ -78,7 +78,7 @@ figure{margin:0}
 @media(max-width:480px){.ctas{width:100%}.ctas .btn{flex:1 1 100%}.hero-bar{font-size:13px}}
 .sec{position:relative;isolation:isolate}
 .streak{position:absolute;pointer-events:none;z-index:-1;height:auto}
-@media(max-width:760px){.streak{top:-64px!important;bottom:auto!important;right:-16vw!important;left:auto!important;width:62vw!important;z-index:-1!important}.about .streak{top:-8px!important}}
+@media(max-width:760px){.streak{top:-64px!important;bottom:auto!important;right:-16vw!important;left:auto!important;width:62vw!important;z-index:-1!important}.about .streak{top:-8px!important}.streak.left{left:-16vw!important;right:auto!important}}
 /* about */
 .about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:start}
 .about .sec-head h2{font-size:clamp(32px,3.6vw,54px);line-height:1}
@@ -279,7 +279,12 @@ V1 = r'''
 .v1 .lbl{color:var(--acc)}
 .v1 .s-about{right:-3vw;top:40%;width:min(58vw,820px)}
 .v1 .s-coaches{right:-2vw;top:30px;width:min(40vw,560px)}
-.v1 .s-prices{right:-3vw;top:30px;width:min(40vw,540px)}
+.v1 .s-prices{left:-5vw;top:-120px;width:min(32vw,440px)}
+.v1 .s-faq{left:-6vw;top:46%;width:min(34vw,470px)}
+.chain{position:absolute;pointer-events:none;z-index:-1}
+.v1 .c-sched{left:0;top:0;width:100%;height:clamp(110px,10vw,150px)}
+.v1 .c-gallery{right:-1vw;top:-90px;width:min(46vw,640px);height:auto}
+@media(max-width:760px){.v1 .c-gallery{width:58vw;top:-80px;right:-8vw}.v1 .c-sched{height:62px}}
 .v1 .s-contact{right:-4vw;bottom:-30px;width:min(54vw,760px)}
 .v1 .about-pics figure{filter:grayscale(.25) contrast(1.05)}
 .v1 .ap1{outline:6px solid #121212}
@@ -770,5 +775,12 @@ SECTION_CLS = {
 }
 LIGHT = {'v6', 'v7', 'v8', 'v9', 'v10'}
 
-VARIANTS[0]['hooks'].update(deco_about=S('s-about', 61, main='#D6A21E', dark='#E8B636', grey='#B3850F'), deco_coaches=S('s-coaches', 62, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
-                            deco_prices=S('s-prices', 63, main='#D6A21E', dark='#E8B636', grey='#B3850F'), deco_contact=S('s-contact', 64, main='#D6A21E', dark='#E8B636', grey='#B3850F'))
+from streaks import chain
+VARIANTS[0]['hooks'].update(
+    deco_about=S('s-about', 61, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
+    deco_sched=chain((-40, 26), (720, 230), (1480, 30), link=44, cls='chain c-sched', w=1440, h=200),
+    deco_coaches=S('s-coaches', 62, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
+    deco_gallery=chain((640, -20), (600, 160), (40, 330), link=38, cls='chain c-gallery', w=680, h=360, slice_=False),
+    deco_prices=S('s-prices left', 63, main='#D6A21E', dark='#E8B636', grey='#B3850F', flip=True),
+    deco_faq=S('s-faq left', 65, main='#D6A21E', dark='#E8B636', grey='#B3850F', flip=True),
+    deco_contact=S('s-contact', 64, main='#D6A21E', dark='#E8B636', grey='#B3850F'))
