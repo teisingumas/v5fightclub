@@ -72,15 +72,16 @@ figure{margin:0}
 @media(max-width:1120px){.nav nav{display:none}.nav-r{margin-left:auto}.menu{display:block}}
 @media(max-width:560px){.nav-cta{display:none}.logo{height:34px}.nav-in{gap:12px}}
 /* hero */
-.hero{position:relative;height:min(100svh,177vw);min-height:620px;max-height:1100px;color:#fff;overflow:hidden;background:#0b0b0b;isolation:isolate}
+.hero{--hh:clamp(620px,min(100svh,177vw),1100px);position:relative;height:var(--hh);color:#fff;overflow:hidden;background:#0b0b0b;isolation:isolate}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--hero-y,61%);z-index:-2}
+@media(min-aspect-ratio:1/1){.hero-img{inset:auto;left:50%;top:calc(var(--hh)*-.8);width:calc(var(--hh)*1.28);height:auto;max-width:none;object-fit:fill;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.5) 48%,rgba(0,0,0,.34) 100%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.55) 100%)}
 .hero-in{position:relative;height:100%;display:flex;flex-direction:column;padding-top:calc(76px + env(safe-area-inset-top,0px) + clamp(28px,6vh,72px))}
 .kicker{font:600 clamp(12px,1vw,14px)/1 var(--fb);letter-spacing:.26em;text-transform:uppercase;margin:0 0 clamp(14px,2vh,24px)}
 .hero h1{font:800 clamp(64px,13.2vw,190px)/.84 'Barlow Condensed',sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin-left:-.04em}
 .hero h1 span{display:block}
-.hero-row{display:flex;align-items:center;gap:clamp(18px,3vw,44px);flex-wrap:wrap;margin-top:clamp(22px,4vh,44px)}
-.lead{max-width:400px;font-size:clamp(16px,1.25vw,18px);line-height:1.5;margin:0;color:rgba(255,255,255,.9)}
+.hero-row{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(20px,3vh,32px);margin-top:clamp(22px,4vh,40px)}
+.lead{max-width:560px;font-size:clamp(16px,1.25vw,18px);line-height:1.5;margin:0;color:rgba(255,255,255,.9)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .hero-bar{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.28);padding-block:10px 14px;font-size:14px;font-weight:500}
 .hero-bar a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
@@ -334,9 +335,9 @@ figure{margin:0}
 <img class="hero-img" src="img/hero.webp" alt="V5 Fight Club lobby with the V5 logo and fight posters" width="942" height="1670" fetchpriority="high">
 
 <div class="hero-in wrap"><p class="kicker">Muay Thai / Kickboxing</p><h1><span>V5 FIGHT</span> <span>CLUB</span></h1>
-<div class="hero-row"><p class="lead">Muay Thai and kickboxing training in Vilnius, at Verkių g. 5.</p>
+<div class="hero-row"><p class="lead">Muay Thai and kickboxing training in Vilnius, at Verkių g. 5. Adults – kids – teens.</p>
 <div class="ctas"><a class="btn btn-acc" href="#register">Sign up for training</a><a class="btn btn-ghost" href="#schedule">Schedule</a></div></div>
-<div class="hero-bar"><span>Adults – kids – teens</span><a href="#about">Explore the club<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div>
+</div>
 </section>
 
 <section class="sec about" id="about"><svg class="streak s-about" viewBox="0 0 640 360" aria-hidden="true" focusable="false"><path d="M561 41L546 47L438 102L548 51ZM503 47L471 61L236 190L473 66ZM531 40L507 50L348 149L510 55ZM555 13L494 42L315 142L497 48ZM520 20L457 51L292 143L458 55ZM532 34L487 56L329 138L488 59ZM606 11L532 46L333 148L535 52Z" fill="#131313"/><path d="M597 107L507 144L195 318L516 160ZM549 78L467 110L184 265L477 128ZM542 77L486 102L311 196L490 109ZM532 162L483 185L334 258L485 189ZM492 114L443 129L161 307L452 146ZM556 132L452 183L186 336L455 188ZM615 122L519 168L251 331L523 176ZM540 159L478 184L280 300L484 196ZM530 86L460 111L183 269L470 129ZM503 125L440 153L152 331L444 161ZM430 64L399 74L215 189L404 85ZM517 95L428 132L162 287L436 148ZM516 42L458 66L285 168L465 78ZM563 208L522 226L316 333L525 231ZM568 113L490 141L160 317L501 162ZM428 56L408 65L293 134L410 68ZM542 117L495 135L229 295L501 146ZM535 128L462 157L283 256L471 172ZM551 162L460 208L191 350L462 212ZM517 141L443 170L177 335L451 187ZM584 98L510 130L251 268L516 142ZM523 210L477 231L249 343L480 236ZM519 196L474 215L315 297L478 223ZM526 181L482 197L326 294L489 209ZM586 59L492 97L260 249L502 116ZM500 75L424 113L175 238L426 117ZM509 93L469 102L265 232L479 121ZM434 74L404 84L231 182L409 95ZM485 40L448 52L345 116L454 64ZM562 80L487 109L233 255L496 126ZM565 173L527 185L385 262L534 198ZM528 150L459 183L239 308L462 189ZM457 60L394 89L199 189L398 97ZM533 71L485 85L289 211L494 103ZM520 107L438 143L214 258L444 154ZM611 51L484 106L160 282L495 126ZM446 65L395 84L258 168L401 96ZM591 153L527 181L271 308L532 191ZM520 160L472 176L236 296L480 191ZM596 75L488 123L169 317L496 138ZM562 119L501 148L182 304L504 154ZM494 170L446 187L249 293L453 201ZM520 43L459 65L214 207L467 81ZM489 130L456 141L287 241L462 151ZM590 56L490 97L238 239L501 116ZM488 87L412 120L166 274L418 131ZM479 52L409 80L206 183L417 95ZM527 186L478 205L357 277L485 216ZM597 117L525 151L269 275L528 157ZM518 103L431 141L114 319L437 153ZM536 202L476 228L251 347L481 238ZM498 34L449 57L324 131L452 63ZM543 130L480 160L294 254L483 166ZM599 76L485 122L170 321L498 145ZM510 94L471 111L322 193L475 117ZM534 115L439 161L106 318L442 168ZM593 167L534 190L389 283L541 202ZM468 49L435 63L270 166L438 69ZM552 157L506 176L296 285L511 186ZM547 108L500 126L317 231L506 137ZM458 70L412 90L180 233L417 97ZM556 200L530 209L393 277L533 216ZM571 206L516 230L337 319L521 238ZM517 132L469 153L212 297L473 160ZM484 162L445 177L291 267L450 186ZM517 105L436 137L89 312L445 155ZM548 118L479 141L169 335L490 162ZM468 95L435 107L196 227L440 116ZM546 121L479 148L212 280L486 161ZM515 112L451 133L211 283L461 153Z" fill="#9C9A94"/><path d="M520 212L486 227L300 343L489 231ZM564 162L485 203L265 309L486 205ZM497 209L458 226L215 362L462 232ZM528 193L498 206L379 264L501 211ZM460 216L435 229L301 293L436 230ZM478 224L415 256L193 364L417 259Z" fill="#D6A21E"/></svg><div class="wrap">

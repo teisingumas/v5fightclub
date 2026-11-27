@@ -61,15 +61,16 @@ figure{margin:0}
 @media(max-width:1120px){.nav nav{display:none}.nav-r{margin-left:auto}.menu{display:block}}
 @media(max-width:560px){.nav-cta{display:none}.logo{height:34px}.nav-in{gap:12px}}
 /* hero */
-.hero{position:relative;height:min(100svh,177vw);min-height:620px;max-height:1100px;color:#fff;overflow:hidden;background:#0b0b0b;isolation:isolate}
+.hero{--hh:clamp(620px,min(100svh,177vw),1100px);position:relative;height:var(--hh);color:#fff;overflow:hidden;background:#0b0b0b;isolation:isolate}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--hero-y,61%);z-index:-2}
+@media(min-aspect-ratio:1/1){.hero-img{inset:auto;left:50%;top:calc(var(--hh)*-.8);width:calc(var(--hh)*1.28);height:auto;max-width:none;object-fit:fill;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.5) 48%,rgba(0,0,0,.34) 100%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.55) 100%)}
 .hero-in{position:relative;height:100%;display:flex;flex-direction:column;padding-top:calc(76px + env(safe-area-inset-top,0px) + clamp(28px,6vh,72px))}
 .kicker{font:600 clamp(12px,1vw,14px)/1 var(--fb);letter-spacing:.26em;text-transform:uppercase;margin:0 0 clamp(14px,2vh,24px)}
 .hero h1{font:800 clamp(64px,13.2vw,190px)/.84 'Barlow Condensed',sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin-left:-.04em}
 .hero h1 span{display:block}
-.hero-row{display:flex;align-items:center;gap:clamp(18px,3vw,44px);flex-wrap:wrap;margin-top:clamp(22px,4vh,44px)}
-.lead{max-width:400px;font-size:clamp(16px,1.25vw,18px);line-height:1.5;margin:0;color:rgba(255,255,255,.9)}
+.hero-row{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(20px,3vh,32px);margin-top:clamp(22px,4vh,40px)}
+.lead{max-width:560px;font-size:clamp(16px,1.25vw,18px);line-height:1.5;margin:0;color:rgba(255,255,255,.9)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .hero-bar{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.28);padding-block:10px 14px;font-size:14px;font-weight:500}
 .hero-bar a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}

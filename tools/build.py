@@ -236,7 +236,7 @@ def render(v, lang):
 <div class="hero-in wrap"><p class="kicker">{t['kicker']}</p><h1><span>V5 FIGHT</span> <span>CLUB</span></h1>
 <div class="hero-row"><p class="lead">{t['lead']}</p>
 <div class="ctas"><a class="btn btn-acc" href="#{ids['reg']}">{t['cta1']}</a><a class="btn btn-ghost" href="#{ids['sched']}">{t['cta2']}</a></div></div>
-<div class="hero-bar"><span>{t['hero_aud']}</span><a href="#{ids['about']}">{t['hero_more']}<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div>
+</div>
 </section>
 {H('after_hero')}
 <section class="sec about{SC("about")}" id="{ids['about']}">{H('deco_about')}<div class="wrap">
