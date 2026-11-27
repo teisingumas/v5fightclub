@@ -47,40 +47,48 @@ figure{margin:0}
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:60;color:#fff;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0))}
 @supports (animation-timeline:scroll()){.nav{animation:navbg linear both;animation-timeline:scroll();animation-range:0 320px}}
-@keyframes navbg{to{background-color:var(--navbg);box-shadow:0 1px 0 rgba(255,255,255,.08)}}
+@keyframes navbg{to{background-image:none;background-color:var(--navbg);color:var(--navink,#fff);box-shadow:0 1px 0 var(--navline,rgba(255,255,255,.08))}}
 .nav-in{display:flex;align-items:center;gap:28px;height:76px;max-width:calc(var(--wrap) + 2*var(--gut));margin:auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
-.brand{display:block;color:#F3F2EE;flex:none}
+.brand{display:block;color:inherit;flex:none}
 .logo{display:block;height:40px;width:auto}
 .nav nav{margin-left:auto}
 .links{display:flex;gap:clamp(14px,1.6vw,28px);font:600 13px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase}
 .links a{text-decoration:none;opacity:.86;padding:8px 0;display:block}
 .links a:hover{opacity:1;color:var(--acc)}
 .nav-r{display:flex;align-items:center;gap:14px}
-.lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:var(--r);overflow:hidden}
+.lang{display:flex;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:var(--r);overflow:hidden}
 .lang a{display:grid;place-items:center;min-width:44px;height:40px;font:700 13px/1 var(--fb);letter-spacing:.08em;text-decoration:none}
-.lang a[aria-current]{background:#F3F2EE;color:#111}
+.lang a[aria-current]{background:var(--acc);color:#111}
 .menu{display:none;position:relative}
 .menu summary{list-style:none;width:44px;height:44px;display:grid;place-content:center;gap:6px;cursor:pointer}
 .menu summary::-webkit-details-marker{display:none}
-.menu summary span{display:block;width:24px;height:2px;background:#fff;transition:transform .2s,opacity .2s}
+.menu summary span{display:block;width:24px;height:2px;background:currentColor;transition:transform .2s,opacity .2s}
 .menu[open] summary span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .menu[open] summary span:nth-child(2){opacity:0}
 .menu[open] summary span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-.menu-panel{position:fixed;left:0;right:0;top:calc(76px + env(safe-area-inset-top,0px));background:#111;padding:20px max(var(--gut),16px) 28px;border-top:1px solid #2a2a2a;display:grid;gap:18px}
+.menu-panel{color:#F3F2EE;position:fixed;left:0;right:0;top:calc(76px + env(safe-area-inset-top,0px));background:#111;padding:20px max(var(--gut),16px) 28px;border-top:1px solid #2a2a2a;display:grid;gap:18px}
 .menu-panel ul{display:grid}
 .menu-panel a:not(.btn){display:block;padding:12px 0;font:800 30px/1 var(--fd);text-transform:uppercase;text-decoration:none;border-bottom:1px solid #222}
 @media(max-width:1120px){.nav nav{display:none}.nav-r{margin-left:auto}.menu{display:block}}
 @media(max-width:560px){.nav-cta{display:none}.logo{height:34px}.nav-in{gap:12px}}
 /* hero */
-.hero{position:relative;height:min(100svh,177vw);min-height:560px;max-height:1100px;color:#fff;overflow:hidden;background:#0b0b0b;isolation:isolate}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-2}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.2) 30%,rgba(0,0,0,.55) 65%,rgba(0,0,0,.88) 100%)}
-.hero-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,8vh,96px)}
-.kicker{font:700 clamp(13px,1.3vw,18px)/1 var(--fb);letter-spacing:.32em;text-transform:uppercase;margin:0 0 clamp(8px,1.2vw,16px)}
-.hero h1{font:800 clamp(58px,13.2vw,190px)/.84 'Barlow Condensed',sans-serif;letter-spacing:-.005em;text-transform:uppercase;margin-left:-.03em}
-.lead{max-width:600px;font-size:clamp(16px,1.35vw,19px);line-height:1.55;margin:clamp(16px,2vw,28px) 0 clamp(22px,2.6vw,34px);color:rgba(255,255,255,.9)}
+.hero{position:relative;height:min(100svh,177vw);min-height:620px;max-height:1100px;color:#fff;overflow:hidden;background:#0b0b0b;isolation:isolate}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--hero-y,61%);z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.5) 48%,rgba(0,0,0,.34) 100%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.55) 100%)}
+.hero-in{position:relative;height:100%;display:flex;flex-direction:column;padding-top:calc(76px + env(safe-area-inset-top,0px) + clamp(28px,6vh,72px))}
+.kicker{font:600 clamp(12px,1vw,14px)/1 var(--fb);letter-spacing:.26em;text-transform:uppercase;margin:0 0 clamp(14px,2vh,24px)}
+.hero h1{font:800 clamp(64px,13.2vw,190px)/.84 'Barlow Condensed',sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin-left:-.04em}
+.hero h1 span{display:block}
+.hero-row{display:flex;align-items:center;gap:clamp(18px,3vw,44px);flex-wrap:wrap;margin-top:clamp(22px,4vh,44px)}
+.lead{max-width:400px;font-size:clamp(16px,1.25vw,18px);line-height:1.5;margin:0;color:rgba(255,255,255,.9)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-@media(max-width:480px){.ctas .btn{flex:1 1 100%}}
+.hero-bar{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.28);padding-block:10px 14px;font-size:14px;font-weight:500}
+.hero-bar a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
+.hero-bar a:hover{color:var(--acc)}
+@media(max-width:480px){.ctas{width:100%}.ctas .btn{flex:1 1 100%}.hero-bar{font-size:13px}}
+.sec{position:relative;isolation:isolate}
+.streak{position:absolute;pointer-events:none;z-index:-1;height:auto}
+@media(max-width:760px){.streak{top:-64px!important;bottom:auto!important;right:-16vw!important;left:auto!important;width:62vw!important;z-index:-1!important}.about .streak{top:-8px!important}}
 /* about */
 .about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:start}
 .about .sec-head h2{font-size:clamp(32px,3.6vw,54px);line-height:1}
@@ -155,7 +163,7 @@ figure{margin:0}
 .pop-contact{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 26px;font-weight:600}
 .pop-contact a{text-decoration:none;border-bottom:1px solid currentColor;padding:6px 0;display:inline-block}
 .pop-body h4{font:700 13px/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:10px}
-.pgroups li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12)}
+.pgroups li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
 .pgroups li div{display:grid;gap:2px}
 .pgroups span{font-size:14px;opacity:.7}
 .pop-banner{margin-top:24px;background:var(--acc);color:#111;padding:20px 22px;border-radius:var(--r);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -267,14 +275,11 @@ figure{margin:0}
 @media(max-width:900px){.foot-in{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.foot-in{grid-template-columns:1fr}}
 
-/* VOICE occasion, gritty  IDEA a concrete fight-gym wall with hazard tape
+/* VOICE occasion, gritty  IDEA a concrete fight-gym wall
    COLOUR charcoal ground, bone ink, gym mustard  TYPE Barlow Condensed + Barlow */
 .v1{--bg:#121212;--ink:#F1EFE9;--mute:#A3A098;--line:#2B2B2A;--card:#1A1A19;--field:#121212;--fd:'Barlow Condensed',sans-serif;--fb:'Barlow',sans-serif;--popbg:#171716;--dayh:#D6A21E;--dayhi:#111}
 .v1::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.v1 .tape{height:22px;background:repeating-linear-gradient(-45deg,var(--acc) 0 22px,#111 22px 44px);transform:rotate(-1.2deg) scale(1.04);box-shadow:0 4px 0 rgba(0,0,0,.35);position:relative;z-index:2;margin-top:-11px}
-.v1 .tape.t2{transform:rotate(.8deg) scale(1.04);margin:0}
 .v1 .hero h1{text-shadow:0 6px 40px rgba(0,0,0,.5)}
-.v1 .kicker{display:inline-block;align-self:flex-start;background:var(--acc);color:#111;padding:8px 12px 7px}
 .v1 .sec-head h2{color:var(--ink)}
 .v1 .lbl{color:var(--acc)}
 .v1 .about-pics figure{filter:grayscale(.25) contrast(1.05)}
@@ -319,11 +324,12 @@ figure{margin:0}
 <section class="hero" id="top">
 <img class="hero-img" src="img/hero.webp" alt="V5 Fight Club lobby with the V5 logo and fight posters" width="942" height="1670" fetchpriority="high">
 
-<div class="hero-in wrap"><p class="kicker">Muay Thai / Kickboxing</p><h1>V5 FIGHT CLUB</h1>
-<p class="lead">Muay Thai and kickboxing training in Vilnius, at Verkių g. 5. Adults – kids – teens.</p>
+<div class="hero-in wrap"><p class="kicker">Muay Thai / Kickboxing</p><h1><span>V5 FIGHT</span> <span>CLUB</span></h1>
+<div class="hero-row"><p class="lead">Muay Thai and kickboxing training in Vilnius, at Verkių g. 5.</p>
 <div class="ctas"><a class="btn btn-acc" href="#register">Sign up for training</a><a class="btn btn-ghost" href="#schedule">Schedule</a></div></div>
+<div class="hero-bar"><span>Adults – kids – teens</span><a href="#about">Explore the club<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div>
 </section>
-<div class="tape" aria-hidden="true"></div>
+
 <section class="sec about" id="about"><div class="wrap">
 <div class="about-grid"><div class="about-text"><div class="sec-head "><p class="lbl">About the club</p><h2>V5 FIGHT CLUB – a Muay Thai and kickboxing club at Verkių g. 5, Vilnius.</h2></div><p>We founded V5 FIGHT CLUB to have a place where we ourselves would want to train. Where the work is serious, but nobody has to prove anything to anyone. Where people pulling on gloves for the first time train in the same room as those who already know what it means to step into the ring.</p><p>It matters to us that people here get to know each other instead of just passing in the locker room. That the coach notices your progress, and the people training beside you help you move forward. We want V5 to be a place you come back to not only for the workout, but for the people.</p><p>Here the focus is on what matters: professional coaching, technique and quality work. In a combat sports space full of greenery, adults, kids and teens train side by side.</p><p class="about-note">If you want it, work</p></div>
 <div class="about-pics"><figure class="ap1"><img src="img/sale-1.webp" alt="Training hall with heavy bags, graffiti and plants" width="1200" height="1200" loading="lazy"></figure><figure class="ap2"><img src="img/sale-2.webp" alt="Boxing ring at V5 Fight Club" width="900" height="1200" loading="lazy"></figure><figure class="ap3"><img src="img/sale-3.webp" alt="Hall with yellow heavy bags" width="800" height="1200" loading="lazy"></figure><figure class="ap4"><img src="img/sale-4.webp" alt="V5 Fight Club graffiti wall with a heavy bag" width="960" height="1200" loading="lazy"></figure></div></div>
@@ -384,7 +390,7 @@ figure{margin:0}
 <g transform="translate(300 214)"><circle r="34" class="m-pulse"/><path class="m-pin" d="M0 0c-14-18-22-30-22-42a22 22 0 0 1 44 0c0 12-8 24-22 42z"/><circle cy="-42" r="8" class="m-dot"/></g>
 </svg><p class="map-note">The live site will show an interactive Google map here.</p></div></div></section>
 </main>
-<div class="tape t2" aria-hidden="true"></div>
+
 <footer class="foot"><div class="wrap foot-in">
 <div class="foot-brand"><svg class="logo" viewBox="44 48 496 174" role="img" aria-label="V5 Fight Club"><path d="M76.5 214.5 52.5 55.5H89.5L103.8 163.7L116.5 55.5H153.5L129.5 214.5ZM203.5 214.5Q184.1 214.5 171.8 205.6Q159.5 196.6 159.5 178.1V154.8H194.5V168.2Q194.5 172.4 195 176.3Q195.5 180.2 197.5 182.7Q199.4 185.2 203.5 185.2Q208.9 185.2 210.6 181.8Q212.4 178.4 212.4 173V142.2Q212.4 138.4 211.8 134.6Q211.3 130.9 209.5 128.4Q207.7 125.9 203.7 125.9Q194.1 125.9 194.1 138.8H163.2V55.5H243.4V84.9H195.2V107Q197.6 104.1 201.9 101.9Q206.2 99.7 211.9 99.7Q223.4 99.7 230.6 103.8Q237.8 107.9 241.7 115.2Q245.5 122.5 247 132.2Q248.5 141.8 248.5 152.8Q248.5 167 246.9 178.3Q245.3 189.7 240.7 197.8Q236.1 205.9 227.1 210.2Q218.2 214.5 203.5 214.5Z" fill="currentColor" stroke="currentColor" stroke-width="5"/><path d="M337 60V66.3H316.8V80.2H332.6V86.4H316.8V107H309V60ZM363 60V107H354V60ZM414.3 73.8Q412.6 70.4 409.7 68.6Q406.7 66.9 402.8 66.9Q398.6 66.9 395.3 68.9Q391.9 71 390.1 74.8Q388.2 78.5 388.2 83.5Q388.2 88.5 390.1 92.3Q391.9 96.1 395.3 98.1Q398.6 100.2 402.8 100.2Q408.6 100.2 412.1 96.7Q415.7 93.3 416.5 87.4H400.4V81.4H424V87.3Q423.3 92.6 420.5 97.1Q417.6 101.6 413 104.3Q408.4 107 402.8 107Q396.8 107 391.8 104Q386.8 101 383.9 95.6Q381 90.3 381 83.5Q381 76.7 383.9 71.4Q386.8 66 391.9 63Q396.9 60 402.8 60Q409.7 60 415 63.6Q420.3 67.2 422.7 73.8ZM479 60V107H471.4V86.4H449.6V107H442V60H449.6V80.2H471.4V60ZM534 60V66.3H519.5V107H510.6V66.3H496V60ZM328.5 142Q335.6 142 341 145.5Q346.5 149.1 349 155.5H340.3Q338.6 152 335.6 150.2Q332.5 148.5 328.5 148.5Q324.1 148.5 320.7 150.5Q317.3 152.5 315.4 156.3Q313.4 160 313.4 165Q313.4 170 315.4 173.7Q317.3 177.5 320.7 179.5Q324.1 181.6 328.5 181.6Q332.5 181.6 335.6 179.8Q338.6 178.1 340.3 174.5H349Q346.5 181 341 184.5Q335.6 188 328.5 188Q322.3 188 317.2 185.1Q312 182.1 309 176.9Q306 171.6 306 165Q306 158.4 309 153.1Q312 147.9 317.2 144.9Q322.4 142 328.5 142ZM377.1 181.9H396V188H368V142H377.1ZM420.8 142V171Q420.8 176.2 423.6 178.8Q426.4 181.4 431.5 181.4Q436.6 181.4 439.4 178.8Q442.2 176.2 442.2 171V142H450V170.9Q450 176.5 447.5 180.3Q445 184.2 440.7 186.1Q436.5 188 431.4 188Q426.3 188 422.1 186.1Q417.9 184.2 415.5 180.3Q413 176.5 413 170.9V142ZM505 175.6Q505 179.1 503.2 181.9Q501.3 184.8 497.8 186.4Q494.3 188 489.7 188H471V142H488.8Q493.6 142 497 143.6Q500.4 145.2 502.2 147.9Q503.9 150.5 503.9 153.8Q503.9 157.8 501.8 160.5Q499.6 163.1 496 164.4Q499.8 165 502.4 168.3Q505 171.5 505 175.6ZM478.7 161.3H488.1Q491.9 161.3 494 159.6Q496.1 158 496.1 154.8Q496.1 151.7 494 149.9Q491.9 148.2 488.1 148.2H478.7ZM497.3 174.8Q497.3 171.5 495 169.5Q492.6 167.5 488.7 167.5H478.7V181.8H489Q492.9 181.8 495.1 180Q497.3 178.1 497.3 174.8Z" fill="currentColor"/></svg><p>Muay Thai and kickboxing club in Vilnius.<br>Verkių g. 5, Vilnius</p><div class="lang" aria-label="Language"><a href="v1.html" hreflang="lt" lang="lt">LT</a><a href="v1-en.html" hreflang="en" lang="en" aria-current="page">EN</a></div></div>
 <nav aria-label="Navigation"><h2>Navigation</h2><ul><li><a href="#about">About</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#coaches">Coaches</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#prices">Prices</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></nav>

@@ -6,7 +6,7 @@ import json, os, sys
 from html import escape as e
 sys.path.insert(0, os.path.dirname(__file__))
 from content import T, DAYS, COACHES, COACH_ORDER, GROUPS, TIMES, FRIDAY
-from styles import BASE_CSS, VARIANTS
+from styles import BASE_CSS, VARIANTS, BUILD, SECTION_CLS, LIGHT
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'variants')
@@ -201,6 +201,7 @@ def render(v, lang):
     socials = ''.join(f'<li><a href="{COACHES[c]["social"][2]}" rel="noopener" target="_blank">{COACHES[c]["social"][0]} · {e(COACHES[c]["social"][1])}</a></li>' for c in COACH_ORDER)
     marquee = ''.join(f'<span>{m}</span>' for m in t['marquee'])
     stats = ''.join(f'<li><strong>{a}</strong><span>{b}</span></li>' for a, b in t['stats'])
+    SC = lambda k: (' ' + SECTION_CLS.get(vid, {}).get(k, '')).rstrip()
     H = lambda k: hk.get(k, '').replace('{SLOGAN}', t['slogan']).replace('{MARQUEE}', marquee).replace('{STATS}', stats)
     maps = 'https://www.google.com/maps/dir/?api=1&amp;destination=Verki%C5%B3+g.+5%2C+Vilnius'
     return f'''<!doctype html>
@@ -220,7 +221,7 @@ def render(v, lang):
 <style>{BASE_CSS}{v['css']}</style>
 {jsonld(t, lang)}
 </head>
-<body class="{vid}">
+<body class="{vid}{' lt' if vid in LIGHT else ''}">
 <a class="skip" href="#{ids['about']}">{t['skip']}</a>
 <header class="nav"><div class="nav-in">
 <a class="brand" href="#top">{logo()}</a>
@@ -232,44 +233,45 @@ def render(v, lang):
 <section class="hero" id="top">
 <img class="hero-img" src="img/hero.webp" alt="{e(t['hero_alt'])}" width="942" height="1670" fetchpriority="high">
 {H('hero_deco')}
-<div class="hero-in wrap"><p class="kicker">{t['kicker']}</p><h1>V5 FIGHT CLUB</h1>
-<p class="lead">{t['lead']}</p>
+<div class="hero-in wrap"><p class="kicker">{t['kicker']}</p><h1><span>V5 FIGHT</span> <span>CLUB</span></h1>
+<div class="hero-row"><p class="lead">{t['lead']}</p>
 <div class="ctas"><a class="btn btn-acc" href="#{ids['reg']}">{t['cta1']}</a><a class="btn btn-ghost" href="#{ids['sched']}">{t['cta2']}</a></div></div>
+<div class="hero-bar"><span>{t['hero_aud']}</span><a href="#{ids['about']}">{t['hero_more']}<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div>
 </section>
 {H('after_hero')}
-<section class="sec about" id="{ids['about']}"><div class="wrap">
+<section class="sec about{SC("about")}" id="{ids['about']}">{H('deco_about')}<div class="wrap">
 <div class="about-grid"><div class="about-text">{sec_head(t['about_lbl'], t['about_h'])}{''.join(f'<p>{p}</p>' for p in t['about_p'])}{H('about_note')}</div>
 <div class="about-pics">{pics}</div></div>
 <ol class="pillars">{pillars}</ol></div></section>
 {H('before_sched')}
-<section class="sec sched" id="{ids['sched']}"><div class="wrap">
+<section class="sec sched{SC("sched")}" id="{ids['sched']}">{H('deco_sched')}<div class="wrap">
 <div class="sched-head">{sec_head(t['sched_lbl'], t['sched_h'])}<p class="sched-info"><strong>{t['sched_addr']}</strong><br>{t['sched_info']}</p></div>
 {schedule(t, lang)}
 <p class="sched-note">{t['sched_note']}</p>
 <ol class="steps">{steps}</ol></div></section>
 {H('before_coaches')}
-<section class="sec coaches-sec" id="{ids['coaches']}"><div class="wrap">
+<section class="sec coaches-sec{SC("coaches")}" id="{ids['coaches']}">{H('deco_coaches')}<div class="wrap">
 {sec_head(t['coaches_lbl'], t['coaches_h'])}
 {coaches(t, lang)}</div></section>
-<section class="sec gallery" id="{ids['gallery']}"><div class="wrap">
+<section class="sec gallery{SC("gallery")}" id="{ids['gallery']}">{H('deco_gallery')}<div class="wrap">
 {sec_head(t['gallery_lbl'], t['gallery_h'])}
 {gallery(t)}</div></section>
-<section class="sec private" id="{ids['private']}"><div class="wrap private-in">
+<section class="sec private{SC("private")}" id="{ids['private']}">{H('deco_private')}<div class="wrap private-in">
 <div class="private-text"><p class="lbl">{t['private_lbl']}</p><h2>{t['private_h']}</h2></div>
 <div class="private-side"><ul class="ticks">{''.join(f'<li>{x}</li>' for x in t['private_li'])}</ul>
 <a class="btn btn-dark" href="#{ids['reg']}" data-private="">{t['private_cta']}</a>
 <p class="private-note">{t['private_note']}</p></div></div></section>
-<section class="sec prices" id="{ids['prices']}"><div class="wrap">
+<section class="sec prices{SC("prices")}" id="{ids['prices']}">{H('deco_prices')}<div class="wrap">
 {sec_head(t['prices_lbl'], t['prices_h'])}
 <ul class="price-list">{prices}</ul>
 <p class="prices-note">{t['prices_note']}</p></div></section>
-<section class="sec register" id="{ids['reg']}"><div class="wrap reg-in">
+<section class="sec register{SC("register")}" id="{ids['reg']}">{H('deco_register')}<div class="wrap reg-in">
 <div class="reg-text">{sec_head(t['reg_lbl'], t['reg_h'])}<ol class="steps mini">{steps}</ol></div>
 {form(t, lang)}</div></section>
-<section class="sec faq" id="{ids['faq']}"><div class="wrap faq-in">
+<section class="sec faq{SC("faq")}" id="{ids['faq']}">{H('deco_faq')}<div class="wrap faq-in">
 {sec_head(t['faq_lbl'], t['faq_h'])}
 <div class="faq-list">{faq}</div></div></section>
-<section class="sec contact" id="{ids['contact']}"><div class="wrap contact-in">
+<section class="sec contact{SC("contact")}" id="{ids['contact']}">{H('deco_contact')}<div class="wrap contact-in">
 <div class="contact-text"><p class="lbl">{t['contact_lbl']}</p><h2>{t['contact_h']}</h2>
 <address><a href="{maps}" rel="noopener" target="_blank">{t['address']}</a></address>
 <a class="btn btn-acc" href="{maps}" rel="noopener" target="_blank">{t['directions']}</a>
@@ -290,8 +292,8 @@ def render(v, lang):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for v in VARIANTS:
+    for v in [v for v in VARIANTS if v['id'] in BUILD]:
         for lang in ('lt', 'en'):
             with open(os.path.join(OUT, page_name(v['id'], lang)), 'w') as f:
                 f.write(render(v, lang))
-    print('ok', [v['id'] for v in VARIANTS])
+    print('ok', BUILD)
