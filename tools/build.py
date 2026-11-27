@@ -50,7 +50,7 @@ def schedule(t, lang):
         tds = ''
         for di in range(4):
             g = next(g for g in GROUPS if g['time'] == tm and di in g['days'])
-            tds += f'<td>{cell(g, lang)}</td>'
+            tds += f'<td class="has-g"><button type="button" class="tt-btn" popovertarget="reg-pop" data-group="{g["id"]}">{cell(g, lang)}</button></td>'
         fr = FRIDAY.get(tm)
         tds += (f'<td class="fri"><span class="cls">{fr[lang]}</span><span class="who">{t["members"]}</span></td>'
                 if fr else '<td class="fri empty" aria-label="—">—</td>')
@@ -67,7 +67,7 @@ def schedule(t, lang):
         if di < 4:
             for tm in TIMES:
                 g = next(g for g in GROUPS if g['time'] == tm and di in g['days'])
-                items += f'<li><time>{tm}</time><div>{cell(g, lang)}</div></li>'
+                items += f'<li class="has-g"><button type="button" class="tt-btn" popovertarget="reg-pop" data-group="{g["id"]}"><time>{tm}</time><span class="li-txt">{cell(g, lang)}</span></button></li>'
         elif di == 4:
             for tm, fr in FRIDAY.items():
                 items += f'<li class="fri"><time>{tm}</time><div><span class="cls">{fr[lang]}</span><span class="who">{t["members"]}</span></div></li>'
@@ -96,7 +96,7 @@ def coaches(t, lang):
                   f'</div></li>')
         glist = ''.join(
             f'<li><div><strong>{e(g[lang])}</strong><span>{group_when(g, t)}</span></div>'
-            f'<a class="btn btn-acc sm" href="#{ids["reg"]}" data-group="{g["id"]}">{t["pop_reg"]}</a></li>' for g in gs)
+            f'<button type="button" class="btn btn-acc sm" popovertarget="reg-pop" data-group="{g["id"]}">{t["pop_reg"]}</button></li>' for g in gs)
         soc = c['social']
         pops += (f'<div id="coach-{cid}" popover class="pop"><button type="button" class="pop-x" popovertarget="coach-{cid}" '
                  f'popovertargetaction="hide" aria-label="{t["close"]}">×</button><div class="pop-grid">'
@@ -114,7 +114,7 @@ def coaches(t, lang):
 def gallery(t):
     dims = [(960, 1200), (960, 1200), (1179, 782), (1200, 800), (675, 1200), (800, 1200), (811, 1200)]
     return '<ul class="gal">' + ''.join(
-        f'<li class="g{i+1}"><img src="img/galerija-{i+1}.webp" alt="{e(t["gal_alt"][i])}" width="{w}" height="{h}" loading="lazy"></li>'
+        f'<li class="g{i+1}"><a class="gal-a" href="img/galerija-{i+1}.webp" data-i="{i}"><img src="img/galerija-{i+1}.webp" alt="{e(t["gal_alt"][i])}" width="{w}" height="{h}" loading="lazy"></a></li>'
         for i, (w, h) in enumerate(dims)) + '</ul>'
 
 
@@ -124,7 +124,8 @@ def form(t, lang):
     return f'''<form class="reg" id="reg-form" action="/registracija" method="post">
 <fieldset class="f-type"><legend>{t["f_type"]}</legend>
 <label class="chip"><input type="radio" name="type" value="group" id="f-type-group" checked><span>{t["f_group_t"]}</span></label>
-<label class="chip"><input type="radio" name="type" value="private" id="f-type-private"><span>{t["f_private_t"]}</span></label></fieldset>
+<label class="chip"><input type="radio" name="type" value="private" id="f-type-private"><span>{t["f_private_t"]}</span></label>
+<label class="chip"><input type="radio" name="type" value="single" id="f-type-single"><span>{t["f_single_t"]}</span></label></fieldset>
 <div class="f-row"><label class="f g-only" for="f-group"><span>{t["f_group"]}</span><select id="f-group" name="group"><option value="">{t["f_group_ph"]}</option>{gopts}</select></label>
 <label class="f p-only" for="f-coach"><span>{t["f_coach"]}</span><select id="f-coach" name="coach"><option value="">{t["f_coach_ph"]}</option>{copts}</select></label></div>
 <div class="f-row"><label class="f" for="f-name"><span>{t["f_name"]} *</span><input id="f-name" name="name" required autocomplete="name"></label>
@@ -152,6 +153,41 @@ def priv_pop(t, lang):
 <p class="f-note">{t["private_note"]}</p><p class="f-demo" role="status" hidden>{t["f_demo"]}</p></form></div>'''
 
 
+def reg_pop(t, lang):
+    gopts = ''.join(f'<option value="{g["id"]}">{e(g[lang])} · {group_short(g, t)}</option>' for g in GROUPS)
+    data = {g['id']: dict(name=g[lang], when=group_when(g, t),
+                          c=[dict(n=COACHES[c]['name'], i='img/' + COACHES[c]['img'], p=COACHES[c]['pos']) for c in g['coaches']])
+            for g in GROUPS}
+    return f'''<div id="reg-pop" popover class="pop reg-pop"><button type="button" class="pop-x" popovertarget="reg-pop" popovertargetaction="hide" aria-label="{t["close"]}">×</button>
+<div class="rp-grid"><div class="rp-img" id="rp-img"></div>
+<form class="reg rp-form" action="/registracija" method="post"><p class="lbl">{t["reg_lbl"]}</p><h3 id="rp-title">{t["reg_lbl"]}</h3><p class="rp-when" id="rp-when">{t["rp_lead"]}</p>
+<label class="f" for="r-group"><span>{t["f_group"]} *</span><select id="r-group" name="group" required><option value="">{t["f_group_ph"]}</option>{gopts}</select></label>
+<div class="f-row"><label class="f" for="r-name"><span>{t["f_name"]} *</span><input id="r-name" name="name" required autocomplete="name"></label>
+<label class="f" for="r-phone"><span>{t["f_phone"]} *</span><input id="r-phone" name="phone" type="tel" required autocomplete="tel"></label></div>
+<div class="f-row"><label class="f" for="r-email"><span>{t["f_email"]} *</span><input id="r-email" name="email" type="email" required autocomplete="email"></label>
+<label class="f" for="r-age"><span>{t["f_age"]}</span><input id="r-age" name="age" inputmode="numeric"></label></div>
+<label class="consent" for="r-consent"><input type="checkbox" id="r-consent" name="consent" required><span>{t["f_consent"]}</span></label>
+<button class="btn btn-acc" type="submit">{t["f_submit"]}</button>
+<p class="f-note">{t["f_note"]}</p><p class="f-demo" role="status" hidden>{t["f_demo"]}</p></form></div></div>
+<script type="application/json" id="gdata">{json.dumps(data, ensure_ascii=False)}</script>'''
+
+
+def lightbox(t):
+    return (f'<dialog class="lb" id="lb" aria-label="{t["gallery_lbl"]}"><img id="lb-img" alt="">'
+            f'<button type="button" class="lb-btn lb-prev" aria-label="{t["lb_prev"]}">‹</button>'
+            f'<button type="button" class="lb-btn lb-next" aria-label="{t["lb_next"]}">›</button>'
+            f'<button type="button" class="lb-btn lb-x" aria-label="{t["lb_close"]}">×</button></dialog>')
+
+
+def gmap(t, lang, maps):
+    pin = (f'<svg class="gmap-pin" viewBox="0 0 60 78" aria-hidden="true"><path d="M30 76C30 76 3 47 3 29a27 27 0 0 1 54 0c0 18-27 47-27 47z" fill="var(--acc)" stroke="#111" stroke-width="2.5"/>'
+           f'<g transform="translate(5.3 6.2) scale(.165)"><path d="{V5}" fill="#111" stroke="#111" stroke-width="5"/></g></svg>')
+    q = 'Verki%C5%B3%20g.%205%2C%20Vilnius'
+    return (f'<div class="map gmap"><iframe title="{t["map_title"]}" src="https://maps.google.com/maps?q={q}&amp;z=16&amp;hl={lang}&amp;output=embed" '
+            f'loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>'
+            f'<span class="gmap-tint" aria-hidden="true"></span>{pin}</div>')
+
+
 def map_art(t):
     return f'''<div class="map" role="img" aria-label="{t['address']}"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect width="600" height="420" class="m-bg"/>
@@ -166,15 +202,31 @@ def map_art(t):
 
 SCRIPT = '''<script>{
 const pops=document.querySelectorAll('[popover]');
+let G={};try{G=JSON.parse(document.getElementById('gdata').textContent)}catch(_){}
+function fillReg(id){const g=G[id];const sel=document.getElementById('r-group');if(sel)sel.value=id||'';
+ const ti=document.getElementById('rp-title'),wh=document.getElementById('rp-when'),im=document.getElementById('rp-img');
+ if(!g||!im)return;ti.textContent=g.name;wh.textContent=g.when;im.replaceChildren();im.dataset.n=g.c.length;
+ g.c.forEach(c=>{const f=document.createElement('figure');const i=new Image();i.src=c.i;i.alt=c.n;i.style.objectPosition=c.p;const fc=document.createElement('figcaption');fc.textContent=c.n;f.append(i,fc);im.append(f)})}
 document.addEventListener('click',ev=>{
+ const rb=ev.target.closest('[popovertarget="reg-pop"][data-group]');if(rb){fillReg(rb.dataset.group);return}
  const pb=ev.target.closest('[popovertarget="priv-pop"][data-private]');
  if(pb){const s=document.getElementById('p-coach');if(s)s.value=pb.dataset.private;return}
  const a=ev.target.closest('a[href^="#"]');if(!a)return;
  pops.forEach(p=>{try{if(p.matches(':popover-open'))p.hidePopover()}catch(_){}});
  const f=document.getElementById('reg-form');if(!f)return;
  if(a.dataset.group){f.querySelector('#f-type-group').checked=true;f.querySelector('#f-group').value=a.dataset.group}
+ if(a.dataset.type==='single'){f.querySelector('#f-type-single').checked=true}
 });
+const rs=document.getElementById('r-group');if(rs)rs.addEventListener('change',()=>fillReg(rs.value));
 document.querySelectorAll('form.reg').forEach(f=>f.addEventListener('submit',ev=>{ev.preventDefault();const d=f.querySelector('.f-demo');if(d)d.hidden=false}));
+const st=document.querySelectorAll('.steps');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.35});st.forEach(x=>io.observe(x))}else st.forEach(x=>x.classList.add('in'));
+const lb=document.getElementById('lb'),li=document.getElementById('lb-img'),ga=[...document.querySelectorAll('.gal-a')];let k=0;
+function show(n){k=(n+ga.length)%ga.length;li.src=ga[k].getAttribute('href');li.alt=ga[k].querySelector('img').alt}
+if(lb&&lb.showModal){ga.forEach((a,n)=>a.addEventListener('click',ev=>{ev.preventDefault();show(n);lb.showModal()}));
+ lb.querySelector('.lb-prev').onclick=()=>show(k-1);lb.querySelector('.lb-next').onclick=()=>show(k+1);lb.querySelector('.lb-x').onclick=()=>lb.close();
+ lb.addEventListener('click',ev=>{if(ev.target===lb)lb.close()});
+ lb.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')show(k-1);if(ev.key==='ArrowRight')show(k+1)})}
 }</script>'''
 
 
@@ -206,7 +258,7 @@ def render(v, lang):
     steps = ''.join(f'<li><span class="num">0{i+1}</span><h3>{h}</h3><p>{p}</p></li>' for i, (h, p) in enumerate(t['steps']))
     prices = ''.join(
         f'<li class="price p{i+1}"><h3>{n}</h3><p class="amt"><strong>{a}</strong>{f"<span>{u}</span>" if u else ""}</p><p>{d}</p>' +
-        (f'<a class="btn {"btn-acc" if i==0 else "btn-line"}" href="#{ids["reg"]}">{t["price_cta"][i]}</a></li>' if i < 2 else f'<button type="button" class="btn btn-line" popovertarget="priv-pop" data-private="">{t["price_cta"][i]}</button></li>')
+        (f'<a class="btn {"btn-acc" if i==0 else "btn-line"}" href="#{ids["reg"]}"{" data-type=\"single\"" if i==1 else ""}>{t["price_cta"][i]}</a></li>' if i < 2 else f'<button type="button" class="btn btn-line" popovertarget="priv-pop" data-private="">{t["price_cta"][i]}</button></li>')
         for i, (n, a, u, d) in enumerate(t['prices']))
     faq = ''.join(f'<details><summary><span>{q}</span><i aria-hidden="true"></i></summary><p>{a}</p></details>' for q, a in t['faq'])
     sale = [(f'img/sale-{i}.webp', t['sale_alt'][i-1]) for i in range(1, 5)]
@@ -230,6 +282,7 @@ def render(v, lang):
 <meta name="description" content="{e(t["desc"])}">
 <link rel="alternate" hreflang="lt" href="{page_name(vid,'lt')}"><link rel="alternate" hreflang="en" href="{page_name(vid,'en')}"><link rel="alternate" hreflang="x-default" href="{page_name(vid,'lt')}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(t["title"])}"><meta property="og:description" content="{e(t["desc"])}"><meta property="og:image" content="img/hero.webp"><meta property="og:locale" content="{'lt_LT' if lang=='lt' else 'en_GB'}">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,7 +292,7 @@ def render(v, lang):
 </head>
 <body class="{vid}{' lt' if vid in LIGHT else ''}">
 <a class="skip" href="#{ids['about']}">{t['skip']}</a>
-<header class="nav"><div class="nav-in">
+<header class="nav"><div class="topbar"><a href="#{ids['reg']}">{t['bar_txt']} <strong>{t['bar_cta']}</strong><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div><div class="nav-in">
 <a class="brand" href="#top">{logo()}</a>
 <nav aria-label="{t['footer_nav']}"><ul class="links">{navl}</ul></nav>
 <div class="nav-r">{lang_sw}<a class="btn btn-acc sm nav-cta" href="#{ids['reg']}">{t['nav_cta']}</a>
@@ -292,16 +345,18 @@ def render(v, lang):
 <address><a href="{maps}" rel="noopener" target="_blank">{t['address']}</a></address>
 <a class="btn btn-acc" href="{maps}" rel="noopener" target="_blank">{t['directions']}</a></div>
 <p class="call">{t['call']}<br><a href="tel:+37064625975">+370 646 25975</a> · {t['call_who']}</p></div>
-{map_art(t)}</div></section>
+{gmap(t, lang, maps)}</div></section>
 </main>
 {H('before_footer')}
 <footer class="foot"><div class="wrap foot-in">
 <div class="foot-brand">{logo()}<p>{t['footer_tag']}<br>{t['address']}</p>{lang_sw}</div>
 <nav aria-label="{t['footer_nav']}"><h2>{t['footer_nav']}</h2><ul>{navl}</ul></nav>
 <div><h2>{t['footer_coaches']}</h2><ul class="foot-phones">{phones}</ul></div>
-<div><h2>Social</h2><ul>{socials}</ul></div>
+<div><h2>{t['social_h']}</h2><ul>{socials}</ul></div>
 </div><div class="wrap foot-bottom"><p>© 2026 V5 Fight Club. {t['rights']}</p><a href="{other}" hreflang="{t['other']}">{'English version' if lang=='lt' else 'Lietuviška versija'}</a></div></footer>
 {priv_pop(t, lang)}
+{reg_pop(t, lang)}
+{lightbox(t)}
 {SCRIPT}
 </body>
 </html>'''
