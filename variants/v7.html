@@ -514,28 +514,6 @@ if(lb&&lb.showModal){ga.forEach((a,n)=>a.addEventListener('click',ev=>{ev.preven
  lb.querySelector('.lb-prev').onclick=()=>show(k-1);lb.querySelector('.lb-next').onclick=()=>show(k+1);lb.querySelector('.lb-x').onclick=()=>lb.close();
  lb.addEventListener('click',ev=>{if(ev.target===lb)lb.close()});
  lb.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')show(k-1);if(ev.key==='ArrowRight')show(k+1)})}
-const ch=document.getElementById('chainEl');
-if(ch){const KEY='v5chain',D={x:68,y:-190,w:300,r:-12,c:'steel',f:1};let S=Object.assign({},D);
- try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){}
- const ap=()=>{ch.style.setProperty('--cx',S.x+'%');ch.style.setProperty('--cy',S.y+'px');ch.style.setProperty('--cw',S.w+'px');ch.style.setProperty('--cr',S.r+'deg');ch.style.setProperty('--cf',S.f);ch.setAttribute('src',ch.getAttribute('src').split('chain-broken-')[0]+'chain-broken-'+S.c+'.svg');try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
- if(/chain=edit/.test(location.search+location.hash)){document.body.classList.add('chain-edit');ch.loading='eager';
-  const P=document.createElement('div');P.style.cssText='position:fixed;right:12px;bottom:12px;z-index:9999;background:#111;color:#F3F2EE;border:1px solid #D6A21E;padding:14px 16px;font:13px/1.4 sans-serif;width:270px;display:grid;gap:8px;box-shadow:0 10px 40px rgba(0,0,0,.6)';
-  const row=(lab,key,min,max,st,u)=>{const l=document.createElement('label');l.style.cssText='display:grid;gap:2px';const t=document.createElement('span');const i=document.createElement('input');i.type='range';i.min=min;i.max=max;i.step=st;i.value=S[key];const upd=()=>{t.textContent=lab+': '+S[key]+u};i.oninput=()=>{S[key]=+i.value;upd();ap();out()};upd();l.append(t,i);P.append(l);return ()=>{i.value=S[key];upd()}};
-  const h=document.createElement('strong');h.textContent='Grandinės valdymas';h.style.color='#D6A21E';P.append(h);
-  const hint=document.createElement('span');hint.textContent='Tempk grandinę pele arba naudok slankiklius.';hint.style.opacity='.7';P.append(hint);
-  const rx=row('Horizontaliai','x',0,100,1,'%'),ry=row('Vertikaliai','y',-500,500,5,'px'),rw=row('Dydis','w',80,900,5,'px'),rr=row('Pasukimas','r',-180,180,1,'°');
-  const sel=document.createElement('select');[['steel','Pilka'],['gold','Geltona']].forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent='Spalva: '+n;sel.append(o)});sel.value=S.c;sel.onchange=()=>{S.c=sel.value;ap();out()};P.append(sel);
-  const fl=document.createElement('label');const fc=document.createElement('input');fc.type='checkbox';fc.checked=S.f<0;fc.onchange=()=>{S.f=fc.checked?-1:1;ap();out()};fl.append(fc,document.createTextNode(' Apversti'));P.append(fl);
-  const o=document.createElement('code');o.style.cssText='background:#1d1d1c;padding:8px;font-size:12px;word-break:break-all;user-select:all';P.append(o);
-  const out=()=>{o.textContent='x='+S.x+'% y='+S.y+'px dydis='+S.w+'px pasukimas='+S.r+'° spalva='+S.c+(S.f<0?' apversta':'')};
-  const bs=document.createElement('div');bs.style.cssText='display:flex;gap:8px';const b1=document.createElement('button'),b2=document.createElement('button');
-  [b1,b2].forEach(b=>b.style.cssText='flex:1;min-height:36px;border:0;font:700 12px sans-serif;cursor:pointer');b1.style.background='#D6A21E';b1.textContent='Kopijuoti';b2.textContent='Atstatyti';
-  b1.onclick=()=>{try{navigator.clipboard.writeText(o.textContent);b1.textContent='Nukopijuota'}catch(_){} };b2.onclick=()=>{S=Object.assign({},D);ap();[rx,ry,rw,rr].forEach(f=>f());sel.value=S.c;fc.checked=false;out()};
-  bs.append(b1,b2);P.append(bs);document.body.append(P);out();
-  let dr=null;ch.addEventListener('pointerdown',e=>{e.preventDefault();ch.setPointerCapture(e.pointerId);dr={sx:e.clientX,sy:e.clientY,x:S.x,y:S.y,W:ch.parentElement.clientWidth}});
-  ch.addEventListener('pointermove',e=>{if(!dr)return;S.x=Math.round(dr.x+(e.clientX-dr.sx)/dr.W*100);S.y=Math.round(dr.y+e.clientY-dr.sy);ap();rx();ry();out()});
-  ch.addEventListener('pointerup',()=>{dr=null});}
- ap()}
 }</script>
 </body>
 </html>

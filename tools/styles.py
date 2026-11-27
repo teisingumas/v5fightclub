@@ -355,12 +355,6 @@ V1 = r'''
 .v1 .s-prices{right:-3vw;top:-90px;width:min(36vw,500px)}
 .v1 .private{z-index:1}
 .v1 .s-faq{left:-8vw;top:40%;width:min(48vw,680px)}
-.chain-img{position:absolute;pointer-events:none;z-index:-1;height:auto}
-.c-move{--cx:68%;--cy:-190px;--cw:300px;--cr:-12deg;--cf:1;left:var(--cx);top:var(--cy);width:min(var(--cw),60vw);transform:translateX(-50%) rotate(var(--cr)) scaleX(var(--cf));transform-origin:50% 50%}
-.chain-edit .c-move{pointer-events:auto;cursor:move;outline:1px dashed rgba(214,162,30,.7);z-index:5}
-.v1 .c-sched{left:calc(50% - 150px);top:-110px;width:min(21vw,280px);transform:rotate(-10deg)}
-.v1 .c-gallery{right:max(3vw,12px);top:-60px;width:min(28vw,380px)}
-@media(max-width:760px){.v1 .c-sched{display:none}.v1 .c-gallery{width:34vw;top:-40px;right:-2vw}}
 .v1 .s-contact{right:-4vw;bottom:-30px;width:min(54vw,760px)}
 .v1 .about-pics figure{filter:grayscale(.25) contrast(1.05)}
 .v1 .ap1{outline:6px solid #121212}
@@ -849,9 +843,8 @@ SECTION_CLS = {
 }
 LIGHT = {'v6', 'v7', 'v8', 'v9', 'v10'}
 
-from streaks import chain
 VARIANTS[0]['hooks'].update(
     deco_about=S('s-about', 61, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
-    deco_coaches=S('s-coaches left', 62, flip=True, main='#D6A21E', dark='#E8B636', grey='#B3850F') + '<img class="chain-img c-move" id="chainEl" src="img/chain-broken-steel.svg" alt="" width="888" height="816" loading="lazy">',
+    deco_coaches=S('s-coaches left', 62, flip=True, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
     deco_prices=S('s-prices', 63, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
     deco_faq=S('s-faq left', 65, main='#D6A21E', dark='#E8B636', grey='#B3850F', flip=True))
