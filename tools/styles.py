@@ -144,10 +144,11 @@ figure{margin:0}
 .day time{font:700 22px/1.1 var(--fd);color:var(--acc)}
 .sched-note{color:var(--mute);font-size:14px;margin:28px 0 0}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(48px,6vw,80px);padding-bottom:clamp(32px,4vw,48px);border-bottom:1px solid var(--line)}
-.js .steps li{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .steps li{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .js .steps.in li{opacity:1;transform:none}
-.js .steps.in li:nth-child(2){transition-delay:.35s}
-.js .steps.in li:nth-child(3){transition-delay:.7s}
+.js .steps.in li:nth-child(1){transition-delay:.2s}
+.js .steps.in li:nth-child(2){transition-delay:1.1s}
+.js .steps.in li:nth-child(3){transition-delay:2s}
 @media(max-width:760px){.steps{grid-template-columns:1fr}}
 /* coaches */
 .coaches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
@@ -218,7 +219,10 @@ figure{margin:0}
 .lb-prev{left:max(12px,2vw);top:50%;translate:0 -50%}.lb-next{right:max(12px,2vw);top:50%;translate:0 -50%}.lb-x{right:max(12px,2vw);top:max(12px,2vw)}
 .gal-a{display:block;width:100%;height:100%;cursor:zoom-in}
 /* google map */
-.gmap{background:#1b1b1a}
+.gmap{background:#1b1b1a;display:block;text-decoration:none}
+.gmap iframe{pointer-events:none}
+.gmap-open{position:absolute;right:12px;bottom:12px;background:#111;color:var(--acc);font:700 12px/1 var(--fb);letter-spacing:.1em;text-transform:uppercase;padding:11px 14px;border-radius:var(--r);transition:background .2s,color .2s}
+.gmap:hover .gmap-open,.gmap:focus-visible .gmap-open{background:var(--acc);color:#111}
 .gmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(1.05) brightness(1.02)}
 .gmap-tint{position:absolute;inset:0;background:var(--acc);mix-blend-mode:color;opacity:.5;pointer-events:none}
 .gmap .gmap-pin{position:absolute;inset:auto;left:50%;top:50%;width:58px;height:76px;translate:-50% -100%;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
@@ -316,7 +320,7 @@ figure{margin:0}
 .map-note{position:absolute;left:12px;bottom:12px;right:12px;margin:0;font-size:12.5px;color:var(--mlbl,#9a988f)}
 @media(max-width:900px){.contact-in{grid-template-columns:1fr}.map{min-height:300px}}
 /* footer */
-.foot{padding-block:clamp(56px,7vw,96px) 28px;background:#0c0c0c;color:#d9d7cf}
+.foot{padding-block:clamp(56px,7vw,96px) 28px;background:#0c0c0c;color:#d9d7cf;border-top:1px solid rgba(255,255,255,.1)}
 .foot-in{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2.4fr));gap:32px}
 .foot .logo{color:#F5F3ED;margin-bottom:20px}
 .foot p{color:#97958d;font-size:15px}
@@ -848,5 +852,4 @@ VARIANTS[0]['hooks'].update(
     deco_about=S('s-about', 61, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
     deco_coaches=S('s-coaches left', 62, flip=True, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
     deco_prices=S('s-prices', 63, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
-    deco_faq=S('s-faq left', 65, main='#D6A21E', dark='#E8B636', grey='#B3850F', flip=True),
-    deco_contact=S('s-contact', 64, main='#D6A21E', dark='#E8B636', grey='#B3850F'))
+    deco_faq=S('s-faq left', 65, main='#D6A21E', dark='#E8B636', grey='#B3850F', flip=True))

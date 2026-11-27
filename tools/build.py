@@ -181,9 +181,9 @@ def gmap(t, lang, maps):
     pin = (f'<svg class="gmap-pin" viewBox="0 0 60 78" aria-hidden="true"><path d="M30 76C30 76 3 47 3 29a27 27 0 0 1 54 0c0 18-27 47-27 47z" fill="var(--acc)" stroke="#111" stroke-width="2.5"/>'
            f'<g transform="translate(5.3 6.2) scale(.165)"><path d="{V5}" fill="#111" stroke="#111" stroke-width="5"/></g></svg>')
     q = 'Verki%C5%B3%20g.%205%2C%20Vilnius'
-    return (f'<div class="map gmap"><iframe title="{t["map_title"]}" src="https://maps.google.com/maps?q={q}&amp;z=16&amp;hl={lang}&amp;output=embed" '
+    return (f'<a class="map gmap" href="{maps}" rel="noopener" target="_blank" aria-label="{t["map_open"]}"><iframe tabindex="-1" title="{t["map_title"]}" src="https://maps.google.com/maps?q={q}&amp;z=16&amp;hl={lang}&amp;output=embed" '
             f'loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>'
-            f'<span class="gmap-tint" aria-hidden="true"></span>{pin}</div>')
+            f'<span class="gmap-tint" aria-hidden="true"></span>{pin}<span class="gmap-open">{t["map_open"]} ↗</span></a>')
 
 
 def map_art(t):
@@ -218,7 +218,7 @@ document.addEventListener('click',ev=>{
 const rs=document.getElementById('r-group');if(rs)rs.addEventListener('change',()=>fillReg(rs.value));
 document.querySelectorAll('form.reg').forEach(f=>f.addEventListener('submit',ev=>{ev.preventDefault();const d=f.querySelector('.f-demo');if(d)d.hidden=false}));
 const st=document.querySelectorAll('.steps');
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.35});st.forEach(x=>io.observe(x))}else st.forEach(x=>x.classList.add('in'));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.5});st.forEach(x=>io.observe(x))}else st.forEach(x=>x.classList.add('in'));
 const lb=document.getElementById('lb'),li=document.getElementById('lb-img'),ga=[...document.querySelectorAll('.gal-a')];let k=0;
 function show(n){k=(n+ga.length)%ga.length;li.src=ga[k].getAttribute('href');li.alt=ga[k].querySelector('img').alt}
 if(lb&&lb.showModal){ga.forEach((a,n)=>a.addEventListener('click',ev=>{ev.preventDefault();show(n);lb.showModal()}));
