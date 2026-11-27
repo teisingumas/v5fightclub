@@ -49,7 +49,9 @@ figure{margin:0}
 @keyframes navbg{to{background-image:none;background-color:var(--navbg);color:var(--navink,#fff);box-shadow:0 1px 0 var(--navline,rgba(255,255,255,.08))}}
 .nav-in{display:flex;align-items:center;gap:28px;height:76px;max-width:calc(var(--wrap) + 2*var(--gut));margin:auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
 .brand{display:block;color:inherit;flex:none}
-.logo{display:block;height:40px;width:auto}
+.logo{display:inline-flex;align-items:center;gap:9px;color:inherit;white-space:nowrap}
+.logo-v5{font:800 43px/38.7px 'Barlow Condensed',sans-serif}
+.logo-fc{font:700 10px/13px Manrope,sans-serif;letter-spacing:.24em;text-transform:uppercase}
 .nav nav{margin-left:auto}
 .links{display:flex;gap:clamp(14px,1.6vw,28px);font:600 13px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase}
 .links a{text-decoration:none;opacity:.86;padding:8px 0;display:block}
@@ -69,7 +71,7 @@ figure{margin:0}
 .menu-panel ul{display:grid}
 .menu-panel a:not(.btn){display:block;padding:12px 0;font:800 30px/1 var(--fd);text-transform:uppercase;text-decoration:none;border-bottom:1px solid #222}
 @media(max-width:1120px){.nav nav{display:none}.nav-r{margin-left:auto}.menu{display:block}}
-@media(max-width:560px){.nav-cta{display:none}.logo{height:34px}.nav-in{gap:12px}}
+@media(max-width:560px){.nav-cta{display:none}.nav-in{gap:12px}}
 /* hero */
 .hero{--hh:clamp(620px,min(100svh,177vw),1100px);position:relative;height:var(--hh);color:#fff;overflow:hidden;background:#0b0b0b;isolation:isolate}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--hero-y,61%);z-index:-2}
@@ -316,7 +318,7 @@ figure{margin:0}
 /* footer */
 .foot{padding-block:clamp(56px,7vw,96px) 28px;background:#0c0c0c;color:#d9d7cf}
 .foot-in{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2.4fr));gap:32px}
-.foot .logo{height:52px;color:#F3F2EE;margin-bottom:20px}
+.foot .logo{color:#F5F3ED;margin-bottom:20px}
 .foot p{color:#97958d;font-size:15px}
 .foot h2{font:700 13px/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;color:#F3F2EE;margin-bottom:16px}
 .foot ul{display:grid;gap:4px}
@@ -338,6 +340,7 @@ GF = 'https://fonts.googleapis.com/css2?'
 V1 = r'''
 /* VOICE occasion, gritty  IDEA a concrete fight-gym wall
    COLOUR charcoal ground, bone ink, gym mustard  TYPE Barlow Condensed + Barlow */
+.v1 .brand{color:#F5F3ED}
 .v1{color-scheme:dark;--bg:#121212;--ink:#F1EFE9;--mute:#A3A098;--line:#2B2B2A;--card:#1A1A19;--field:#121212;--fd:'Barlow Condensed',sans-serif;--fb:'Barlow',sans-serif;--popbg:#171716;--dayh:#D6A21E;--dayhi:#111}
 .v1::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .v1 .hero h1{text-shadow:0 6px 40px rgba(0,0,0,.5)}

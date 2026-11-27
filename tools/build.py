@@ -16,9 +16,7 @@ TXT = open(os.path.join(HERE, 'logo_txt.txt')).read()
 
 
 def logo(cls='logo'):
-    return (f'<svg class="{cls}" viewBox="44 48 496 174" role="img" aria-label="V5 Fight Club">'
-            f'<path d="{V5}" fill="currentColor" stroke="currentColor" stroke-width="5"/>'
-            f'<path d="{TXT}" fill="currentColor"/></svg>')
+    return f'<span class="{cls}"><span class="logo-v5">V5</span><span class="logo-fc">Fight<br>Club</span></span>'
 
 
 def page_name(vid, lang):
@@ -286,7 +284,7 @@ def render(v, lang):
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{v['fonts']}">
+<link rel="stylesheet" href="{v['fonts'] if 'Manrope' in v['fonts'] else v['fonts'].replace('&display=swap', '&family=Manrope:wght@700&display=swap')}">
 <style>{BASE_CSS}{v['css']}</style>
 {jsonld(t, lang)}
 </head>
