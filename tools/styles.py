@@ -63,7 +63,7 @@ figure{margin:0}
 /* hero */
 .hero{--hh:clamp(620px,min(100svh,177vw),1100px);position:relative;height:var(--hh);color:#fff;overflow:hidden;background:#0b0b0b;isolation:isolate}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--hero-y,61%);z-index:-2}
-@media(min-aspect-ratio:1/1){.hero-img{inset:auto;left:50%;top:calc(var(--hh)*-.8);width:calc(var(--hh)*1.28);height:auto;max-width:none;object-fit:fill;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}}
+@media(min-aspect-ratio:1/1){.hero{--iw:max(calc(var(--hh)*.86),min(58vw,var(--hh)))}.hero-img{inset:auto;right:0;left:auto;top:calc(var(--hh)*.15 - var(--iw)*1.773*.43);width:var(--iw);height:auto;max-width:none;object-fit:fill;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}.hero::before{background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.3) 45%,rgba(0,0,0,.18) 100%),linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 75%,rgba(0,0,0,.5) 100%)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.5) 48%,rgba(0,0,0,.34) 100%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.55) 100%)}
 .hero-in{position:relative;height:100%;display:flex;flex-direction:column;padding-top:calc(76px + env(safe-area-inset-top,0px) + clamp(28px,6vh,72px))}
 .kicker{font:600 clamp(12px,1vw,14px)/1 var(--fb);letter-spacing:.26em;text-transform:uppercase;margin:0 0 clamp(14px,2vh,24px)}
@@ -277,6 +277,10 @@ V1 = r'''
 .v1 .hero h1{text-shadow:0 6px 40px rgba(0,0,0,.5)}
 .v1 .sec-head h2{color:var(--ink)}
 .v1 .lbl{color:var(--acc)}
+.v1 .s-about{right:-3vw;top:40%;width:min(58vw,820px)}
+.v1 .s-coaches{right:-2vw;top:30px;width:min(40vw,560px)}
+.v1 .s-prices{right:-3vw;top:30px;width:min(40vw,540px)}
+.v1 .s-contact{right:-4vw;bottom:-30px;width:min(54vw,760px)}
 .v1 .about-pics figure{filter:grayscale(.25) contrast(1.05)}
 .v1 .ap1{outline:6px solid #121212}
 .v1 .ap2{transform:rotate(1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.6)}
@@ -765,3 +769,6 @@ SECTION_CLS = {
     'v10': {'sched': 'yel', 'gallery': 'yel', 'private': 'blk', 'register': 'yel', 'contact': 'blk'},
 }
 LIGHT = {'v6', 'v7', 'v8', 'v9', 'v10'}
+
+VARIANTS[0]['hooks'].update(deco_about=S('s-about', 61, main='#D6A21E', dark='#E8B636', grey='#B3850F'), deco_coaches=S('s-coaches', 62, main='#D6A21E', dark='#E8B636', grey='#B3850F'),
+                            deco_prices=S('s-prices', 63, main='#D6A21E', dark='#E8B636', grey='#B3850F'), deco_contact=S('s-contact', 64, main='#D6A21E', dark='#E8B636', grey='#B3850F'))
