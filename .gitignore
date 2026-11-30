@@ -1,1 +1,5 @@
 __pycache__/
+
+# V5 admin – duomenų bazė serveryje (niekada nekelti į git)
+admin/data/*.sqlite
+admin/data/*.sqlite-*
