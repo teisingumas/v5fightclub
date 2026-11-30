@@ -515,6 +515,7 @@ document.addEventListener('click',ev=>{
  const pb=ev.target.closest('[popovertarget="priv-pop"][data-private]');
  if(pb){const s=document.getElementById('p-coach');if(s)s.value=pb.dataset.private;return}
  const a=ev.target.closest('a[href^="#"]');if(!a)return;
+ document.querySelectorAll('details.menu[open]').forEach(d=>d.removeAttribute('open'));
  pops.forEach(p=>{try{if(p.matches(':popover-open'))p.hidePopover()}catch(_){}});
  const f=document.getElementById('reg-form');if(!f)return;
  if(a.dataset.group){f.querySelector('#f-type-group').checked=true;f.querySelector('#f-group').value=a.dataset.group}
