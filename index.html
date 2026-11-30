@@ -102,7 +102,7 @@ figure{margin:0}
 .hero-bar{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.28);padding-block:10px 14px;font-size:14px;font-weight:500}
 .hero-bar a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .hero-bar a:hover{color:var(--acc)}
-@media(max-width:480px){.ctas{width:100%}.ctas .btn{flex:1 1 100%}.hero-bar{font-size:13px}}
+@media(max-width:480px){.hero .ctas{display:inline-grid;grid-template-columns:1fr;gap:10px;align-self:flex-start}.hero .ctas .btn{min-height:46px;padding:0 18px;font-size:13px;letter-spacing:.05em}}
 .sec{position:relative;isolation:isolate}
 .streak{position:absolute;pointer-events:none;z-index:-1;height:auto}
 @media(max-width:760px){.streak{top:-64px!important;bottom:auto!important;right:-16vw!important;left:auto!important;width:62vw!important;z-index:-1!important}.about .streak{top:-8px!important}.streak.left{left:-16vw!important;right:auto!important}}
@@ -281,7 +281,10 @@ figure{margin:0}
 .steps.mini h3{font-size:22px;margin:4px 0}
 .steps.mini .num{font-size:28px}
 .reg{display:grid;gap:18px;padding:clamp(22px,3vw,40px);border-radius:var(--r);background:var(--card)}
-.f-type{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.f-type{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.f-type .chip{display:flex}
+.f-type .chip span{flex:1;justify-content:center;text-align:center;padding:6px 10px;font-size:15px}
+@media(max-width:560px){.f-type{display:inline-grid;grid-template-columns:1fr;justify-self:start}}
 .f-type legend{font-weight:700;font-size:14px;margin-bottom:10px;padding:0}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;inset:0}
