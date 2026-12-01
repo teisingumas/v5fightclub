@@ -124,6 +124,12 @@ function member_row(array $m): array {
     return $m;
 }
 
+// Redaguojami laukai (turi būti apibrėžti prieš api.php vykdant užklausą)
+const REG_FIELDS = ['type' => 'Tipas', 'group_name' => 'Grupė', 'trainer' => 'Treneris', 'full_name' => 'Vardas, pavardė',
+    'age' => 'Amžius', 'email' => 'El. paštas', 'phone' => 'Telefonas', 'message' => 'Žinutė', 'note' => 'Pastaba'];
+const MEM_FIELDS = ['first_name' => 'Vardas', 'last_name' => 'Pavardė', 'phone' => 'Telefonas', 'email' => 'El. paštas',
+    'group_name' => 'Grupė', 'trainer' => 'Treneris', 'started_at' => 'Pradėjo sportuoti', 'note' => 'Pastabos'];
+
 const MEMBER_SELECT = "SELECT m.*,
     (SELECT MAX(valid_until) FROM payments p WHERE p.member_id = m.id AND p.voided = 0) AS valid_until,
     (SELECT MAX(paid_at) FROM payments p WHERE p.member_id = m.id AND p.voided = 0) AS last_paid_at

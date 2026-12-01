@@ -165,8 +165,6 @@ function reg_get(array $in): array {
     return ['ok' => true, 'item' => $r, 'events' => $ev->fetchAll()];
 }
 
-const REG_FIELDS = ['type' => 'Tipas', 'group_name' => 'Grupė', 'trainer' => 'Treneris', 'full_name' => 'Vardas, pavardė',
-    'age' => 'Amžius', 'email' => 'El. paštas', 'phone' => 'Telefonas', 'message' => 'Žinutė', 'note' => 'Pastaba'];
 
 function diff_fields(array $old, array $in, array $fields): array {
     $set = []; $changes = [];
@@ -251,8 +249,6 @@ function mem_get(array $in): array {
     return ['ok' => true, 'item' => $m, 'payments' => $p->fetchAll(), 'events' => $e->fetchAll()];
 }
 
-const MEM_FIELDS = ['first_name' => 'Vardas', 'last_name' => 'Pavardė', 'phone' => 'Telefonas', 'email' => 'El. paštas',
-    'group_name' => 'Grupė', 'trainer' => 'Treneris', 'started_at' => 'Pradėjo sportuoti', 'note' => 'Pastabos'];
 
 function mem_save(array $in, array $user): array {
     $id = (int)($in['id'] ?? 0);
